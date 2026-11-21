@@ -34,6 +34,11 @@ The project is structured to manage and build KDE Neon editions using shell scri
 ```
 <!-- AI:end:architecture -->
 
+## Incus Engine Subsystem
+
+KDE Neon Editions is the proposed Linux userspace development/build-host context for the Linux lane of the [Incus Engine Subsystem](https://github.com/Interested-Deving-1896/Incus-Engine-Subsystem). Other platform lanes remain separate. See [the integration and build qualification contract](docs/integrations/incus-engine-subsystem.md) for ownership boundaries, BDFS relationships, and current implementation status.
+
+
 ## Install
 
 <!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
