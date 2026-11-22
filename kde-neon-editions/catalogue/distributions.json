@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "catalogue_version": "2026.11.22",
+  "canonical_catalogue": "https://github.com/Interested-Deving-1896/KPort/blob/main/config/kde-distro-targets.json",
+  "targets": [
+    {
+      "id": "kde-neon",
+      "edition_state": "reference",
+      "kde_stack_policy": "Use the existing Neon edition manifests and native Ubuntu/Neon packaging lane; retain current defaults.",
+      "image_build_enabled": false,
+      "notes": "Reference integration only; no default changes."
+    },
+    {
+      "id": "kubuntu",
+      "edition_state": "candidate",
+      "kde_stack_policy": "Separate Kubuntu release profile; source-build KDE components and package with target-native Ubuntu recipes.",
+      "image_build_enabled": false,
+      "notes": "Requires independent package, dependency, image and boot qualification."
+    },
+    {
+      "id": "fedora-kde",
+      "edition_state": "candidate",
+      "kde_stack_policy": "Separate Fedora release profile; use RPM-native recipes and Fedora build environments.",
+      "image_build_enabled": false,
+      "notes": "No Neon .deb reuse."
+    },
+    {
+      "id": "opensuse-leap",
+      "edition_state": "candidate",
+      "kde_stack_policy": "Separate Leap release profile; use RPM-native target recipes and release-specific dependency closure.",
+      "image_build_enabled": false,
+      "notes": "Qualify separately from Tumbleweed."
+    },
+    {
+      "id": "opensuse-tumbleweed",
+      "edition_state": "candidate",
+      "kde_stack_policy": "Snapshot-pinned Tumbleweed profile; use native RPM/OBS workflows and snapshot-specific validation.",
+      "image_build_enabled": false,
+      "notes": "Rolling snapshot qualification required."
+    }
+  ]
+}
