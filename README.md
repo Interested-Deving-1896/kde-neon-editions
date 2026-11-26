@@ -123,3 +123,8 @@ for the underlying accessibility reference.
 <!-- AI:start:license -->
 <!-- License not detected — add a LICENSE file to this repo. -->
 <!-- AI:end:license -->
+
+
+## Framework hardware support
+
+Optional Framework Computer hardware support and source provenance are documented in [Framework hardware support](kde-neon-editions/FRAMEWORK-HARDWARE-SUPPORT.md). Firmware/EC operations remain separate protected workflows.
