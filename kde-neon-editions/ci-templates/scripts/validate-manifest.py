@@ -108,7 +108,7 @@ def validate_manifest(manifest: dict, offline: bool = False) -> list[str]:
     errors.extend(check_required_keys(manifest))
     errors.extend(check_package_lists(manifest))
     errors.extend(check_archive_url(manifest.get("neon_archive", "")))
-    if not offline and not any("neon_archive" in error for error in errors):
+    if (\n        not offline\n        and "ubuntu_series" in manifest\n        and not any("neon_archive" in error for error in errors)\n    ):
         errors.extend(
             check_archive_reachable(
                 manifest["neon_archive"], str(manifest["ubuntu_series"])
