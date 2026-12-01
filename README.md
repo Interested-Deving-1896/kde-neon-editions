@@ -34,6 +34,18 @@ The project is structured to manage and build KDE Neon editions using shell scri
 ```
 <!-- AI:end:architecture -->
 
+## Incus Engine Subsystem
+
+KDE Neon Editions is the proposed Linux userspace development/build-host context for the Linux lane of the [Incus Engine Subsystem](https://github.com/Interested-Deving-1896/Incus-Engine-Subsystem). Other platform lanes remain separate. See [the integration and build qualification contract](docs/integrations/incus-engine-subsystem.md) for ownership boundaries, BDFS relationships, and current implementation status.
+
+## Kapsule Incus Manager
+
+[Kapsule Incus Manager (KIM)](https://github.com/Interested-Deving-1896/kapsule-incus-manager) is the intended **primary guest lifecycle and orchestration provider** consumed by KDE Neon Editions after qualification.
+
+`IES -> KIM -> KDE Neon Editions`
+
+KIM owns Incus-facing guest management and provisioning. KDE Neon Editions retains ownership of edition package composition, ISO builds, signing, and publication. The integration is currently contract-defined; it does not automatically install Incus, create guests, or alter a host. See [the KIM integration contract](docs/integrations/kapsule-incus-manager.md) and [the consumer manifest](kde-neon-editions/integrations/kapsule-incus-manager.yml).
+
 ## Install
 
 <!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
@@ -94,7 +106,11 @@ _Original project — no upstream influences recorded._
 ## Resources
 
 <!-- AI:start:resources -->
-_No additional resource files found._
+| File | Description |
+|---|---|
+| [KIM consumer manifest](kde-neon-editions/integrations/kapsule-incus-manager.yml) | Versioned KIM consumer relationship and edition intent mapping |
+| [KIM integration guide](docs/integrations/kapsule-incus-manager.md) | Ownership, activation gates, and safety requirements |
+| [IES integration context](docs/integrations/incus-engine-subsystem.md) | Linux build-host context and platform boundaries |
 <!-- AI:end:resources -->
 
 ## Accessibility

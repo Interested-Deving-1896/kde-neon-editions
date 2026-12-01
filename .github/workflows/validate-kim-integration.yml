@@ -1,0 +1,54 @@
+name: Validate KIM consumer contract
+
+on:
+  pull_request:
+    paths:
+      - "kde-neon-editions/integrations/kapsule-incus-manager.yml"
+      - "docs/integrations/kapsule-incus-manager.md"
+      - ".github/workflows/validate-kim-integration.yml"
+  push:
+    branches: [main]
+    paths:
+      - "kde-neon-editions/integrations/kapsule-incus-manager.yml"
+      - "docs/integrations/kapsule-incus-manager.md"
+      - ".github/workflows/validate-kim-integration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check PyYAML
+      - name: Validate KIM consumer contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          data = yaml.safe_load(Path(
+              "kde-neon-editions/integrations/kapsule-incus-manager.yml"
+          ).read_text())
+          assert data["consumer"]["id"] == "kde-neon-editions"
+          assert data["provider"]["id"] == "kapsule-incus-manager"
+          assert [item["id"] for item in data["upstream_chain"]] == [
+              "incus-engine-subsystem",
+              "kapsule-incus-manager",
+              "kde-neon-editions",
+          ]
+          assert data["integration"]["direct_incus_client"] == "forbidden"
+          assert data["integration"]["automatic_guest_creation"] == "forbidden"
+          assert data["safety"]["live_tests_require_disposable_incus_environment"] is True
+          assert data["safety"]["require_cleanup_verification"] is True
+          assert set(data["edition_intents"]) == {
+              "neon-user", "neon-testing",
+              "neon-developer-stable", "neon-developer-unstable",
+          }
+          assert all(item["image"] is None for item in data["edition_intents"].values())
+          print("PASS: KIM consumer contract and safe edition mapping")
+          PY
