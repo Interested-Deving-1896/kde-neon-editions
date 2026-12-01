@@ -108,7 +108,11 @@ def validate_manifest(manifest: dict, offline: bool = False) -> list[str]:
     errors.extend(check_required_keys(manifest))
     errors.extend(check_package_lists(manifest))
     errors.extend(check_archive_url(manifest.get("neon_archive", "")))
-    if not offline and not any("neon_archive" in error for error in errors):
+    if (
+        not offline
+        and "ubuntu_series" in manifest
+        and not any("neon_archive" in error for error in errors)
+    ):
         errors.extend(
             check_archive_reachable(
                 manifest["neon_archive"], str(manifest["ubuntu_series"])
@@ -136,7 +140,8 @@ def main(argv: list[str] | None = None) -> int:
 
     errors = validate_manifest(manifest, offline=args.offline)
     if errors:
-        print("\nValidation FAILED:")
+        print("
+Validation FAILED:")
         for error in errors:
             print(f"  ✗ {error}")
         return 1
