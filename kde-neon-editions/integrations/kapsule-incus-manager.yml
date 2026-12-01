@@ -1,0 +1,66 @@
+schema_version: 1
+consumer:
+  id: kde-neon-editions
+  repository: Interested-Deving-1896/kde-neon-editions
+  role: kde-neon-edition-build-and-guest-integration-consumer
+provider:
+  id: kapsule-incus-manager
+  repository: Interested-Deving-1896/kapsule-incus-manager
+  relationship: downstream-consumer-of-provider
+  api_specification: kapsule-incus-manager/api/schema/openapi.yaml
+  api_base_path: /api/v1
+  compatibility_major: 1
+upstream_chain:
+  - id: incus-engine-subsystem
+    repository: Interested-Deving-1896/Incus-Engine-Subsystem
+    role: authoritative-incus-engine-contract-provider
+  - id: kapsule-incus-manager
+    repository: Interested-Deving-1896/kapsule-incus-manager
+    role: guest-lifecycle-and-orchestration-provider
+  - id: kde-neon-editions
+    repository: Interested-Deving-1896/kde-neon-editions
+    role: edition-build-and-integration-consumer
+integration:
+  status: contract-defined-runtime-not-yet-connected
+  activation: explicit-operator-configuration-after-qualification
+  direct_incus_client: forbidden
+  automatic_guest_creation: forbidden
+  automatic_host_mutation: forbidden
+  build_and_iso_publication: consumer_owned
+capabilities:
+  required:
+    - instance_lifecycle
+    - images
+    - profiles
+    - operations
+    - events
+  optional:
+    - projects
+    - networks
+    - storage
+edition_intents:
+  neon-user:
+    manifest: kde-neon-editions/neon-user/manifests/user.yaml
+    guest_type: linux-container
+    image: null
+    activation: manual-only-until-image-and-architecture-are-pinned
+  neon-testing:
+    manifest: kde-neon-editions/neon-testing/manifests/testing.yaml
+    guest_type: linux-container
+    image: null
+    activation: manual-only-until-image-and-architecture-are-pinned
+  neon-developer-stable:
+    manifest: kde-neon-editions/neon-developer-stable/manifests/developer-stable.yaml
+    guest_type: linux-container
+    image: null
+    activation: manual-only-until-image-and-architecture-are-pinned
+  neon-developer-unstable:
+    manifest: kde-neon-editions/neon-developer-unstable/manifests/developer-unstable.yaml
+    guest_type: linux-container
+    image: null
+    activation: manual-only-until-image-and-architecture-are-pinned
+safety:
+  live_tests_require_disposable_incus_environment: true
+  destructive_operations_require_explicit_authorization: true
+  require_unique_test_instance_names: true
+  require_cleanup_verification: true
