@@ -63,6 +63,10 @@ The repository uses GitHub Actions for continuous integration.
     - `GITHUB_TOKEN`: Automatically provided by GitHub for authentication with the repository.
 <!-- AI:end:ci -->
 
+## TUXEDO hardware support
+
+Optional TUXEDO driver and vendor-kernel integration is documented in [TUXEDO hardware support](kde-neon-editions/TUXEDO-HARDWARE-SUPPORT.md). The GitHub source repositories are read-only mirrors; see that document for upstream contribution destinations and compatibility safeguards.
+
 ## Mirror chain
 
 <!-- AI:start:mirror-chain -->
@@ -119,3 +123,8 @@ for the underlying accessibility reference.
 <!-- AI:start:license -->
 <!-- License not detected — add a LICENSE file to this repo. -->
 <!-- AI:end:license -->
+
+
+## Framework hardware support
+
+Optional Framework Computer hardware support and source provenance are documented in [Framework hardware support](kde-neon-editions/FRAMEWORK-HARDWARE-SUPPORT.md). Firmware/EC operations remain separate protected workflows.
