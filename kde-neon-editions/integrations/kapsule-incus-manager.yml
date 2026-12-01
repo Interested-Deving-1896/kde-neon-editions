@@ -9,7 +9,10 @@ provider:
   relationship: downstream-consumer-of-provider
   api_specification: kapsule-incus-manager/api/schema/openapi.yaml
   api_base_path: /api/v1
-  compatibility_major: 1
+  api_spec_version: 0.1.0
+  api_stability: experimental-pre-1.0
+  transport: loopback-only-current-openapi-server
+  remote_access: unsupported-until-authenticated-transport-is-defined
 upstream_chain:
   - id: incus-engine-subsystem
     repository: Interested-Deving-1896/Incus-Engine-Subsystem
