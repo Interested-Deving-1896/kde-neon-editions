@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""validate-manifest.py — validate an edition package manifest YAML.
+"""Validate KDE Neon edition manifests, with an explicit offline mode.
 
-Checks:
-  1. Required top-level keys are present.
-  2. All package lists are non-empty lists of strings.
-  3. The declared neon_archive is reachable (HTTP HEAD).
-  4. Optionally verifies each package exists in the archive (apt-cache).
-
-Usage:
-    python3 validate-manifest.py manifests/user.yaml
+Offline validation checks the manifest structure and archive URL syntax without
+making network requests or claiming that packages are present in an archive.
 """
+from __future__ import annotations
 
+import argparse
 import sys
-import urllib.request
 import urllib.error
+import urllib.parse
+import urllib.request
+
 import yaml
 
 REQUIRED_KEYS = {
@@ -41,78 +39,113 @@ PACKAGE_LIST_KEYS = {
 
 
 def load(path: str) -> dict:
-    with open(path) as f:
-        return yaml.safe_load(f)
+    with open(path, encoding="utf-8") as stream:
+        manifest = yaml.safe_load(stream)
+    if not isinstance(manifest, dict):
+        raise ValueError("Manifest root must be a YAML mapping")
+    return manifest
 
 
 def check_required_keys(manifest: dict) -> list[str]:
-    errors = []
-    for key in REQUIRED_KEYS:
-        if key not in manifest:
-            errors.append(f"Missing required key: '{key}'")
-    return errors
+    return [
+        f"Missing required key: '{key}'"
+        for key in sorted(REQUIRED_KEYS)
+        if key not in manifest
+    ]
 
 
 def check_package_lists(manifest: dict) -> list[str]:
     errors = []
-    for key in PACKAGE_LIST_KEYS:
-        if key not in manifest:
+    for key in sorted(PACKAGE_LIST_KEYS):
+        if key not in manifest or manifest[key] is None:
             continue
-        val = manifest[key]
-        if val is None:
+        value = manifest[key]
+        if not isinstance(value, list):
+            errors.append(f"'{key}' must be a list, got {type(value).__name__}")
             continue
-        if not isinstance(val, list):
-            errors.append(f"'{key}' must be a list, got {type(val).__name__}")
-            continue
-        for i, pkg in enumerate(val):
-            if not isinstance(pkg, str):
-                errors.append(f"'{key}[{i}]' must be a string, got {type(pkg).__name__}: {pkg!r}")
-            elif not pkg.strip():
-                errors.append(f"'{key}[{i}]' is an empty string")
+        for index, package in enumerate(value):
+            if not isinstance(package, str):
+                errors.append(
+                    f"'{key}[{index}]' must be a string, got "
+                    f"{type(package).__name__}: {package!r}"
+                )
+            elif not package.strip():
+                errors.append(f"'{key}[{index}]' is an empty string")
     return errors
 
 
-def check_archive_reachable(archive_url: str) -> list[str]:
-    errors = []
-    test_url = archive_url.rstrip("/") + "/dists/noble/Release"
+def check_archive_url(archive_url: str) -> list[str]:
+    parsed = urllib.parse.urlparse(archive_url or "")
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return ["'neon_archive' must be an absolute HTTP(S) URL"]
+    return []
+
+
+def check_archive_reachable(archive_url: str, ubuntu_series: str) -> list[str]:
+    test_url = (
+        archive_url.rstrip("/")
+        + "/dists/"
+        + urllib.parse.quote(ubuntu_series, safe="")
+        + "/Release"
+    )
     try:
-        req = urllib.request.Request(test_url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            if resp.status not in (200, 301, 302):
-                errors.append(f"Archive returned HTTP {resp.status}: {test_url}")
-    except urllib.error.URLError as e:
-        # Non-fatal in CI where network may be restricted — warn only
-        print(f"WARNING: Could not reach archive ({e}): {test_url}", file=sys.stderr)
+        request = urllib.request.Request(test_url, method="HEAD")
+        with urllib.request.urlopen(request, timeout=10) as response:
+            if response.status not in (200, 301, 302):
+                return [f"Archive returned HTTP {response.status}: {test_url}"]
+    except urllib.error.URLError as error:
+        # Network reachability is advisory; structural validation remains useful
+        # in restricted runners and offline development environments.
+        print(
+            f"WARNING: Could not reach archive ({error}): {test_url}",
+            file=sys.stderr,
+        )
+    return []
+
+
+def validate_manifest(manifest: dict, offline: bool = False) -> list[str]:
+    errors = []
+    errors.extend(check_required_keys(manifest))
+    errors.extend(check_package_lists(manifest))
+    errors.extend(check_archive_url(manifest.get("neon_archive", "")))
+    if not offline and not any("neon_archive" in error for error in errors):
+        errors.extend(
+            check_archive_reachable(
+                manifest["neon_archive"], str(manifest["ubuntu_series"])
+            )
+        )
     return errors
 
 
-def main():
-    if len(sys.argv) != 2:
-        print(f"Usage: {sys.argv[0]} <manifest.yaml>", file=sys.stderr)
-        sys.exit(1)
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", help="Path to an edition YAML manifest")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Validate structure and URL syntax without network access",
+    )
+    args = parser.parse_args(argv)
 
-    path = sys.argv[1]
-    print(f"Validating: {path}")
-
+    print(f"Validating: {args.manifest} (offline={args.offline})")
     try:
-        manifest = load(path)
-    except yaml.YAMLError as e:
-        print(f"YAML parse error: {e}", file=sys.stderr)
-        sys.exit(1)
+        manifest = load(args.manifest)
+    except (OSError, yaml.YAMLError, ValueError) as error:
+        print(f"Manifest load failed: {error}", file=sys.stderr)
+        return 1
 
-    errors = []
-    errors += check_required_keys(manifest)
-    errors += check_package_lists(manifest)
-    errors += check_archive_reachable(manifest.get("neon_archive", ""))
-
+    errors = validate_manifest(manifest, offline=args.offline)
     if errors:
         print("\nValidation FAILED:")
-        for err in errors:
-            print(f"  ✗ {err}")
-        sys.exit(1)
+        for error in errors:
+            print(f"  ✗ {error}")
+        return 1
 
     print(f"Validation passed for edition: {manifest.get('edition')}")
+    if args.offline:
+        print("Archive availability and package presence were not tested.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
