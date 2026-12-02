@@ -22,4 +22,4 @@ jobs:
       - name: Validate disabled MicroG companion profile
         run: python3 kde-neon-editions/integrations/microg/validate-profile.py kde-neon-editions/integrations/microg/android-userspace.example.yaml
       - name: Run profile contract tests
-        run: python3 -m unittest kde-neon-editions.integrations.microg.test_validate_profile -v
+        run: python3 -m unittest discover -s kde-neon-editions/integrations/microg -p 'test_validate_profile.py' -v
