@@ -1,0 +1,25 @@
+name: MicroG Companion Profile
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kde-neon-editions/integrations/microg/**"
+      - ".github/workflows/microg-companion-profile.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "kde-neon-editions/integrations/microg/**"
+      - ".github/workflows/microg-companion-profile.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install YAML dependency
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-yaml
+      - name: Validate disabled MicroG companion profile
+        run: python3 kde-neon-editions/integrations/microg/validate-profile.py kde-neon-editions/integrations/microg/android-userspace.example.yaml
+      - name: Run profile contract tests
+        run: python3 -m unittest kde-neon-editions.integrations.microg.test_validate_profile -v
