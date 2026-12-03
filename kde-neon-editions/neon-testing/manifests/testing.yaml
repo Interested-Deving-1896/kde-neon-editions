@@ -1,10 +1,15 @@
 # KDE Neon Testing Edition — package manifest
+# Tracks: Neon/release branch (staged in testing repo before promotion to user)
+# Archive: http://archive.neon.kde.org/testing
+# Purpose: QA gate between release builds and the User Edition archive
+
 edition: testing
 upstream_branch: Neon/release
 ubuntu_series: noble
 neon_archive: http://archive.neon.kde.org/testing
 neon_archive_key: 0x45F4C354638D1F29
 source_group: openos-project/kde-ecosystem-deving/kde-groups/neon/neon
+
 base_packages:
   - ubuntu-minimal
   - ubuntu-standard
@@ -19,6 +24,7 @@ base_packages:
   - shim-signed
   - plymouth
   - plymouth-theme-breeze
+
 plasma_packages:
   - plasma-desktop
   - plasma-workspace
@@ -39,7 +45,9 @@ plasma_packages:
   - sddm
   - sddm-theme-breeze
   - kde-config-sddm
+
 frameworks_pin: ">=5.115"
+
 application_packages:
   - dolphin
   - konsole
@@ -58,18 +66,23 @@ application_packages:
   - plasma-discover
   - plasma-discover-backend-flatpak
   - plasma-discover-backend-snap
+
 neon_packages:
   - neon-desktop
   - neon-settings
   - neon-keyring
+
+# Extra QA/debug tooling included in Testing ISO
 testing_extras:
   - apport
   - gdb
   - valgrind
   - drkonqi
+
 installer_packages:
   - calamares
   - calamares-settings-neon
+
 exclude:
   - libreoffice*
   - thunderbird
