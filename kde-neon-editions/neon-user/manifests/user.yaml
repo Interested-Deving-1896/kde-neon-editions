@@ -8,8 +8,11 @@ upstream_branch: Neon/release
 ubuntu_series: noble
 neon_archive: http://archive.neon.kde.org/user
 neon_archive_key: 0x45F4C354638D1F29
+# Internal GitLab group used by build-iso.sh to clone seeds, livecd-rootfs,
+# calamares-settings, and settings at build time via CI_JOB_TOKEN
 source_group: openos-project/kde-ecosystem-deving/kde-groups/neon/neon
 
+# Base Ubuntu packages pulled in before Neon overlay
 base_packages:
   - ubuntu-minimal
   - ubuntu-standard
@@ -25,6 +28,7 @@ base_packages:
   - plymouth
   - plymouth-theme-breeze
 
+# KDE Plasma stack (stable releases)
 plasma_packages:
   - plasma-desktop
   - plasma-workspace
@@ -46,8 +50,10 @@ plasma_packages:
   - sddm-theme-breeze
   - kde-config-sddm
 
+# KDE Frameworks (pulled as deps, listed for pinning)
 frameworks_pin: ">=5.115"
 
+# KDE Applications
 application_packages:
   - dolphin
   - konsole
@@ -72,15 +78,18 @@ application_packages:
   - plasma-discover-backend-flatpak
   - plasma-discover-backend-snap
 
+# Neon-specific metapackages
 neon_packages:
   - neon-desktop
   - neon-settings
   - neon-keyring
 
+# Installer
 installer_packages:
   - calamares
   - calamares-settings-neon
 
+# Excluded from ISO (available via archive post-install)
 exclude:
   - libreoffice*
   - thunderbird
