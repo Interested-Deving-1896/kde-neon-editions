@@ -1,10 +1,15 @@
 # KDE Neon Developer Edition (Stable) — package manifest
+# Tracks: Neon/stable branch on gitlab.com/openos-project/kde-ecosystem-deving/kde-groups/neon
+# Archive: http://archive.neon.kde.org/dev/stable
+# Built from: KDE stable + beta branch tarballs (defined in overrides/base.yaml upstream)
+
 edition: developer-stable
 upstream_branch: Neon/stable
 ubuntu_series: noble
 neon_archive: http://archive.neon.kde.org/dev/stable
 neon_archive_key: 0x45F4C354638D1F29
 source_group: openos-project/kde-ecosystem-deving/kde-groups/neon/neon
+
 base_packages:
   - ubuntu-minimal
   - ubuntu-standard
@@ -19,6 +24,7 @@ base_packages:
   - shim-signed
   - plymouth
   - plymouth-theme-breeze
+
 plasma_packages:
   - plasma-desktop
   - plasma-workspace
@@ -39,7 +45,10 @@ plasma_packages:
   - sddm
   - sddm-theme-breeze
   - kde-config-sddm
+
+# No frameworks pin — tracks latest stable branch builds
 frameworks_pin: null
+
 application_packages:
   - dolphin
   - konsole
@@ -58,10 +67,13 @@ application_packages:
   - plasma-discover
   - plasma-discover-backend-flatpak
   - plasma-discover-backend-snap
+
 neon_packages:
   - neon-desktop
   - neon-settings
   - neon-keyring
+
+# Developer tooling included in this edition
 developer_extras:
   - build-essential
   - cmake
@@ -93,9 +105,11 @@ developer_extras:
   - python3-venv
   - drkonqi
   - apport
+
 installer_packages:
   - calamares
   - calamares-settings-neon
+
 exclude: []
 
 plasma_addons:
