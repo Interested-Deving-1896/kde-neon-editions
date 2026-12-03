@@ -1,20 +1,13 @@
 # KDE Neon Developer Edition (Unstable) — package manifest
-# Tracks: Neon/unstable branch on gitlab.com/openos-project/kde-ecosystem-deving/kde-groups/neon
-# Archive: http://archive.neon.kde.org/dev/unstable
-# Built from: KDE master branch (git HEAD) — may be broken at any time
-
 edition: developer-unstable
 upstream_branch: Neon/unstable
 ubuntu_series: noble
 neon_archive: http://archive.neon.kde.org/dev/unstable
 neon_archive_key: 0x45F4C354638D1F29
 source_group: openos-project/kde-ecosystem-deving/kde-groups/neon/neon
-
-# Warning surfaced in ISO boot menu and installer
 edition_warning: >
   This is a development snapshot built from KDE master branches.
   It may be unstable, incomplete, or unbootable. Not for production use.
-
 base_packages:
   - ubuntu-minimal
   - ubuntu-standard
@@ -29,7 +22,6 @@ base_packages:
   - shim-signed
   - plymouth
   - plymouth-theme-breeze
-
 plasma_packages:
   - plasma-desktop
   - plasma-workspace
@@ -50,10 +42,7 @@ plasma_packages:
   - sddm
   - sddm-theme-breeze
   - kde-config-sddm
-
-# No pin — always latest from master
 frameworks_pin: null
-
 application_packages:
   - dolphin
   - konsole
@@ -72,12 +61,10 @@ application_packages:
   - plasma-discover
   - plasma-discover-backend-flatpak
   - plasma-discover-backend-snap
-
 neon_packages:
   - neon-desktop
   - neon-settings
   - neon-keyring
-
 developer_extras:
   - build-essential
   - cmake
@@ -109,12 +96,20 @@ developer_extras:
   - python3-venv
   - drkonqi
   - apport
-  # Extra debug symbols for master builds
   - libkf6-dbgsym
   - plasma-workspace-dbgsym
-
 installer_packages:
   - calamares
   - calamares-settings-neon
-
 exclude: []
+
+plasma_addons:
+  - id: com.github.flesheatingbug.elevenquick
+    name: Eleven Quick Settings
+    source_repository: https://github.com/Interested-Deving-1896/elevenquick
+    source_revision: 22152151ebec4164774ff8ec6603d67f52b4c9ff
+    version: "1.5.0"
+    license: GPL-2.0-or-later
+    minimum_plasma_api: "6.0"
+    default_enabled: false
+    delivery_status: awaiting-verified-package-artifact
