@@ -68,3 +68,26 @@ The current ISO builder uses Ubuntu Noble/live-build and requires VM capabilitie
 - Replacing KIM for managed KDE Neon guest lifecycle.
 - Declaring every KDE Neon edition or every CPU architecture supported before a passing capability/conformance result.
 - Enabling privileged or live host operations by default.
+
+## Executable target-intent slice
+
+The consumer-side generator is available at
+`deploy/generate-aie-target.py`. It emits the version-1 IES target descriptor
+for the current Ubuntu Noble amd64 ISO-builder workload. The descriptor pins
+the KDE Neon repository commit and a SHA-256 digest of its Git archive, asks
+for a VM with chroot/live-build/loop-device capabilities, and uses bounded
+resources matching the existing ISO-builder VM sizing. It deliberately does
+not select an Incus endpoint, project, profile, host path or device.
+
+Run it in CI after checking out the immutable source revision:
+
+```bash
+SOURCE_DIGEST="sha256:$(git archive --format=tar "$GITHUB_SHA" | sha256sum | cut -d' ' -f1)"
+python3 deploy/generate-aie-target.py \
+  --edition user --ubuntu-series noble --ubuntu-version 24.04 \
+  --source-commit "$GITHUB_SHA" --source-digest "$SOURCE_DIGEST"
+```
+
+The isolated Validate AIE Target Consumer workflow tests the generator and
+checks that it can emit a descriptor from immutable CI provenance. This is
+target-intent generation only; it does not contact Incus or start a workload.
