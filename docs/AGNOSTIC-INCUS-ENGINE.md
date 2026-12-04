@@ -89,5 +89,6 @@ python3 deploy/generate-aie-target.py \
 ```
 
 The existing Edition Manifest and Offline Compatibility workflow now tests the
-generator and checks that it can emit a descriptor from immutable CI provenance.
+generator and emits a descriptor for each maintained edition (user, testing,
+developer-stable and developer-unstable) from immutable CI provenance.
 This is target-intent generation only; it does not contact Incus or start a workload.
