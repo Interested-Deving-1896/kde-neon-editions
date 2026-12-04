@@ -72,10 +72,12 @@ jobs:
         run: |
           set -euo pipefail
           SOURCE_DIGEST="sha256:$(git archive --format=tar "$SOURCE_COMMIT" | sha256sum | cut -d' ' -f1)"
-          python deploy/generate-aie-target.py \
-            --edition user \
-            --ubuntu-series noble \
-            --ubuntu-version 24.04 \
-            --source-commit "$SOURCE_COMMIT" \
-            --source-digest "$SOURCE_DIGEST" > "$RUNNER_TEMP/kde-neon-aie-target.json"
-          python -m json.tool "$RUNNER_TEMP/kde-neon-aie-target.json" > /dev/null
+          for edition in user testing developer-stable developer-unstable; do
+            python deploy/generate-aie-target.py \
+              --edition "$edition" \
+              --ubuntu-series noble \
+              --ubuntu-version 24.04 \
+              --source-commit "$SOURCE_COMMIT" \
+              --source-digest "$SOURCE_DIGEST" > "$RUNNER_TEMP/kde-neon-aie-target-$edition.json"
+            python -m json.tool "$RUNNER_TEMP/kde-neon-aie-target-$edition.json" > /dev/null
+          done
