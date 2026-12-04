@@ -27,15 +27,18 @@ jobs:
         with:
           egress-policy: audit
           disable-sudo: false
-      - name: Checkout
+      - name: Checkout immutable source revision
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - name: Compile generator and tests
         run: python3 -m py_compile deploy/generate-aie-target.py tests/test_generate_aie_target.py
       - name: Test generator
         run: python3 -m unittest discover -s tests -p 'test_generate_aie_target.py' -v
       - name: Generate descriptor from immutable CI provenance
         env:
-          SOURCE_COMMIT: ${{ github.sha }}
+          SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           SOURCE_DIGEST="sha256:$(git archive --format=tar "$SOURCE_COMMIT" | sha256sum | cut -d' ' -f1)"
           python3 deploy/generate-aie-target.py \
