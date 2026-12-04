@@ -20,6 +20,12 @@ class AieTargetGenerationTests(unittest.TestCase):
         self.assertEqual(target["required_capabilities"], ["chroot", "live-build", "loop_devices"])
         self.assertEqual(target["resources"], {"cpu": 4, "memory_mib": 8192, "disk_gib": 40})
 
+    def test_supports_all_declared_kde_neon_editions(self):
+        for edition in GENERATOR.EDITIONS:
+            with self.subTest(edition=edition):
+                target = GENERATOR.build_target(edition, *self.args[1:])
+                self.assertEqual(target["target_id"], f"kde-neon-{edition}-noble-amd64")
+
     def test_rejects_unknown_edition(self):
         with self.assertRaises(ValueError):
             GENERATOR.build_target("gentoo", *self.args[1:])
