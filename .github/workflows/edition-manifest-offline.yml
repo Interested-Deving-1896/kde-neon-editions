@@ -12,6 +12,8 @@ on:
     paths:
       - "kde-neon-editions/**"
       - ".github/workflows/edition-manifest-offline.yml"
+      - "deploy/generate-aie-target.py"
+      - "tests/test_generate_aie_target.py"
   workflow_dispatch:
 
 permissions:
