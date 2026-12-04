@@ -88,6 +88,6 @@ python3 deploy/generate-aie-target.py \
   --source-commit "$GITHUB_SHA" --source-digest "$SOURCE_DIGEST"
 ```
 
-The isolated Validate AIE Target Consumer workflow tests the generator and
-checks that it can emit a descriptor from immutable CI provenance. This is
-target-intent generation only; it does not contact Incus or start a workload.
+The existing Edition Manifest and Offline Compatibility workflow now tests the
+generator and checks that it can emit a descriptor from immutable CI provenance.
+This is target-intent generation only; it does not contact Incus or start a workload.
