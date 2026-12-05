@@ -1,0 +1,19 @@
+name: Validate KDE Neon repository catalog
+on:
+  pull_request:
+    paths: ["kde-neon-editions/**", ".github/workflows/validate-neon-repository-catalog.yml"]
+  push:
+    branches: [main]
+    paths: ["kde-neon-editions/**", ".github/workflows/validate-neon-repository-catalog.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.x"}
+      - run: python -m pip install --disable-pip-version-check PyYAML
+      - run: python3 kde-neon-editions/scripts/validate-neon-repository-catalog.py
