@@ -13,11 +13,13 @@
   "installer": {
     "name": "calamares",
     "version": null,
+    "oem_mode": "post-delivery-setup-only",
+    "factory_imaging": "external-image-build-not-calamares-phase-0",
     "module_configuration_status": "not-qualified",
     "module_configuration": []
   },
   "lifecycle": [
-    {"id": "factory-prepare", "stage": 1, "mode": "noninteractive", "creates_recipient_account": false},
+    {"id": "factory-prepare", "stage": 1, "mode": "isolated-image-build", "creates_recipient_account": false},
     {"id": "assemble-verify", "stage": 2, "mode": "isolated-build", "requires_artifact_verification": true},
     {"id": "factory-qa", "stage": 3, "mode": "test-only", "requires_disposable_vm_when_available": true},
     {"id": "recipient-first-boot", "stage": 4, "mode": "interactive", "recipient_controls_identity": true},
