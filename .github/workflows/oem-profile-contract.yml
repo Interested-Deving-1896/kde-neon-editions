@@ -5,6 +5,7 @@ on:
     paths:
       - "kde-neon-editions/configs/oem/**"
       - "kde-neon-editions/ci-templates/scripts/validate-oem-profile.py"
+      - "kde-neon-editions/ci-templates/tests/test_validate_oem_profile.py"
       - "docs/oem-deployment.md"
       - ".github/workflows/oem-profile-contract.yml"
   push:
@@ -12,6 +13,7 @@ on:
     paths:
       - "kde-neon-editions/configs/oem/**"
       - "kde-neon-editions/ci-templates/scripts/validate-oem-profile.py"
+      - "kde-neon-editions/ci-templates/tests/test_validate_oem_profile.py"
       - "docs/oem-deployment.md"
       - ".github/workflows/oem-profile-contract.yml"
 
@@ -26,3 +28,6 @@ jobs:
       - name: Validate OEM deployment contract
         run: |
           python3 kde-neon-editions/ci-templates/scripts/validate-oem-profile.py kde-neon-editions/configs/oem/desktop-user.json
+      - name: Run OEM profile regression tests
+        run: |
+          python3 -m unittest discover -s kde-neon-editions/ci-templates/tests -p 'test_validate_oem_profile.py' -v
