@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILE_PATH = ROOT / "configs/oem/desktop-user.json"
-VALIDATOR_PATH = ROOT / "scripts/validate-oem-profile.py"
+VALIDATOR_PATH = ROOT / "ci-templates/scripts/validate-oem-profile.py"
 
 spec = importlib.util.spec_from_file_location("validate_oem_profile", VALIDATOR_PATH)
 validator = importlib.util.module_from_spec(spec)
