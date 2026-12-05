@@ -102,3 +102,58 @@ No passwords, tokens, private keys, recovery secrets, user data or credential-be
 - [KDE neon historical OEM implementation note](https://blog.neon.kde.org/2020/08/10/kde-neon-rebased-on-20-04/)
 
 These sources establish upstream concepts and historical behavior, not current qualification of a specific KDE neon ISO or Calamares package.
+
+
+## Display-manager strategy: Plasma Login Manager and SDDM
+
+The OEM profile must treat the display manager as a separately selected system component. It must not couple the OEM first-boot/account lifecycle to either display manager.
+
+### Current upstream direction
+
+KDE's Plasma Login Manager (PLM) is a new Plasma-integrated display manager forked from SDDM. It provides its own greeter, wallpaper-plugin integration and System Settings KCM. KDE's stated rationale is tighter integration with Plasma facilities that are awkward to reproduce inside SDDM's desktop-neutral greeter architecture. KDE has described PLM as a replacement for SDDM, but the transition is distribution-controlled rather than mandatory for every Plasma 6.6 installation. KDE's Plasma 6.6 beta announcement explicitly said distributions may transition on their own schedule and may remain on SDDM where PLM's systemd requirement is unsuitable.
+
+The Fedora KDE 44 change proposal is useful evidence that a major distribution is planning/implementing the switch, including package, SELinux, service-preset and QA work. It is not evidence that KDE neon has already packaged, enabled or qualified PLM. KDE neon must make and verify its own decision.
+
+### Components are not interchangeable
+
+- **plasma-login-manager** is the display-manager daemon/backend and service integration.
+- **Plasma Login frontend/KCM** is the new greeter and Plasma System Settings integration delivered with the PLM project; it is not the old `sddm-kcm` package.
+- **sddm-kcm** is only the SDDM System Settings configuration module. It configures SDDM themes, wallpaper, autologin and session preferences; it is not SDDM itself and it is not a generic login-manager settings interface.
+- **Plasma Setup** is a separate KDE project specifically intended for OEM recipient setup. It is not Plasma Login Manager. KDE's Plasma 6.6 announcement warns that enabling Plasma Setup on an already configured/upgrade-path system can cause a temporary-user setup screen at next boot. This makes it a candidate for a dedicated OEM integration audit, not something to enable casually or conflate with the greeter.
+
+### Proposed policy for kde-neon-editions
+
+1. Keep the OEM contract display-manager-neutral. The first profile remains disabled/design-only.
+2. Add a future explicit selection such as `display_manager.provider` with values `plasma-login-manager` or `sddm`, plus a pinned package/source revision and qualification record. Do not infer the choice from the presence of a package.
+3. Prefer PLM for a new KDE neon OEM image only after KDE neon confirms package availability and the full boot/login/greeter/session/lock/recovery matrix passes on the exact edition image.
+4. Retain SDDM as a compatibility/fallback option for editions, hardware, deployment environments or downstreams that are not yet qualified for PLM. Do not label it removed or unsupported merely because PLM is the strategic direction.
+5. Install/configure only the KCM that matches the selected provider. PLM selection must not carry `sddm-kcm` as its settings UI; SDDM selection may use `sddm-kcm` where the matching package is supported.
+6. Never enable both display-manager services as competing boot display managers. A migration must explicitly select one service, verify the target/service symlinks and rollback path, and test reboot recovery in a disposable VM.
+7. Treat systemd as a hard PLM prerequisite. Any target without a supported systemd environment remains on the separately qualified SDDM path or is marked unsupported; do not shim around the requirement.
+8. Keep autologin disabled outside a narrowly scoped, temporary and audited OEM staging flow. If an OEM staging identity is required, its creation, authorization, expiration, cleanup and reboot behavior must be proven independently of the selected display manager.
+
+### Security and qualification gates
+
+PLM must receive a dedicated privileged-helper and D-Bus policy audit before it becomes the default in a factory image. In particular, openSUSE's published review of PLM 6.6.2 identified defense-in-depth weaknesses in `plasmaloginauthhelper` (CVE-2026-25710). This is not a reason to reject PLM categorically; it is a concrete reason to pin a reviewed release, verify upstream fixes and downstream security advisories, and test the installed helper's authorization boundaries before enabling it. No OEM image may ship a vulnerable/unreviewed helper simply because the greeter launches successfully.
+
+The qualification matrix for each provider must cover: package provenance and signatures; systemd unit and display-manager selection; cold boot and reboot; Wayland session startup and logout; multi-user/session selection; keyboard layout and accessibility; multi-monitor and HiDPI behavior; suspend/resume and power controls; autologin disabled-by-default; greeter theme/wallpaper policy; failure recovery and fallback; and removal/rollback without leaving conflicting services or privileged staging identities.
+
+### Repository integration
+
+- `plasma-login-manager`: upstream source mirror and build/provenance input for PLM. The current Interested-Deving-1896 fork is behind KDE upstream and its README is still a template; synchronize/audit it before using it as a production source pin.
+- `sddm-kcm`: SDDM-only settings UI source. Its current fork README describes a Qt 5 / KDE Frameworks 5 dependency set, so verify its actual branch and package compatibility before using it for a Plasma 6 KDE neon build. Do not use it to configure PLM.
+- `kde-neon-editions`: selects one qualified provider per image and owns the edition/OEM policy and test matrix.
+- `KPort`: pins and builds the selected source/package set with provenance; it must not silently switch the active display manager.
+- `BDFS/KIM`: transports and tests disposable images/VMs; a successful VM test is not physical hardware certification.
+
+No provider is selected in the current JSON profile. The existing design-only status remains unchanged until the exact KDE neon ISO/package inputs, source revisions, security review and boot/login qualification are complete.
+
+### References
+
+- [KDE Plasma Login Manager upstream README](https://github.com/KDE/plasma-login-manager)
+- [KDE roadmap for a modern Plasma Login Manager](https://planet.kde.org/david-edmundson-2025-03-26-a-roadmap-for-a-modern-plasma-login-manager/)
+- [KDE Plasma 6.6 beta announcement and distribution guidance](https://mail.kde.org/pipermail/plasma-devel/2026-January/123857.html)
+- [Fedora KDE 44 Plasma Login Manager change proposal](https://fedoraproject.org/wiki/Changes/PlasmaLoginManager)
+- [openSUSE security review of plasma-login-manager 6.6.2](https://security.opensuse.org/2026/04/27/plasma-login-manager.html)
+- [KDE sddm-kcm upstream README](https://github.com/KDE/sddm-kcm)
+- [KDE Plasma Setup announcement context](https://mail.kde.org/pipermail/plasma-devel/2026-January/123857.html)
