@@ -21,13 +21,6 @@ class OemProfileContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.valid_profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
 
-    def assert_invalid(self, mutate, expected):
-        profile = copy.deepcopy(self.valid_profile)
-        mutate(profile)
-        with self.assertRaises(SystemExit):
-            with self.assertLogs(level="ERROR") if False else _NullContext():
-                validator.validate(profile)
-
     def test_reference_profile_is_valid(self):
         validator.validate(copy.deepcopy(self.valid_profile))
 
@@ -52,6 +45,12 @@ class OemProfileContractTests(unittest.TestCase):
     def test_calamares_phase_zero_is_not_claimed(self):
         profile = copy.deepcopy(self.valid_profile)
         profile["installer"]["oem_mode"] = "phase-0"
+        with self.assertRaises(SystemExit):
+            validator.validate(profile)
+
+    def test_factory_imaging_must_be_external(self):
+        profile = copy.deepcopy(self.valid_profile)
+        profile["installer"]["factory_imaging"] = "calamares-phase-0"
         with self.assertRaises(SystemExit):
             validator.validate(profile)
 
@@ -90,14 +89,6 @@ class OemProfileContractTests(unittest.TestCase):
         profile["lifecycle"].reverse()
         with self.assertRaises(SystemExit):
             validator.validate(profile)
-
-
-class _NullContext:
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_):
-        return False
 
 
 if __name__ == "__main__":
