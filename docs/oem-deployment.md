@@ -30,6 +30,13 @@ This is enough to identify the real integration surface, but **not** enough to c
 
 Before implementation, pin and inspect the actual ISO's package versions and source revision, then trace both OEM trees end-to-end: account creation/UID allocation, password and sudo policy, autologin scope, first-run launch, every cleanup/undo branch, service/target transitions, error handling, logs, and reboot behavior. In particular, prove cleanup is idempotent and fail-closed, removes factory-only identity and material, and cannot leave an autologin or privileged staging account behind. A successful cleanup marker alone is not proof that these conditions hold.
 
+
+### Package archive candidate identified
+
+The official KDE neon archive currently exposes a User/release source package named `calamares-settings_0.0+p24.04+vrelease+git20260616.1154` (source tarball and binary package dated 2026-06-16) in the [User package archive](https://origin.archive.neon.kde.org/user/pool/main/c/calamares-settings/). The Unstable archive separately exposes `calamares-settings_0.0+p24.04+vunstable+git20261202.0323` (2026-12-02) in its [Unstable package archive](https://origin.archive.neon.kde.org/unstable/pool/main/c/calamares-settings/).
+
+These are useful source/package candidates for the next audit, not proof of the package installed in any particular ISO. The profile must not select one based only on channel naming or archive recency: the exact edition ISO build manifest and installed package metadata must establish the package version, and the corresponding source tarball must be inspected before module configuration is authored.
+
 ## Two-stage experience
 
 ### Factory stage
