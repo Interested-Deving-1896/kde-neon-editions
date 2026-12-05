@@ -67,7 +67,16 @@ def main():
             raise ValueError(f"{rid}: trust cannot be elevated without signature verification")
         if repository["optional"] and repository["enabled_by_default"]:
             raise ValueError(f"{rid}: optional source must be disabled by default")
-    print(f"JSON Schema and edition validation passed: {len(repositories)} sources, {len(MANIFESTS)} editions")
+    audit = catalog["mirror_audit"]
+    if audit["user_fork_status"] == "synchronized" and audit["canonical_upstream_commit"] != audit["user_fork_commit"]:
+        raise ValueError("user fork is marked synchronized but its pinned commit differs from canonical upstream")
+    if audit["gitlab_mirror_behind_by"] > 0 and audit["gitlab_mirror_status"] != "stale":
+        raise ValueError("GitLab mirror has upstream commits missing but is not marked stale")
+    if audit["gitlab_mirror_behind_by"] == 0 and audit["gitlab_mirror_status"] == "stale":
+        raise ValueError("GitLab mirror is marked stale despite zero commits behind")
+    if audit["gitlab_mirror_behind_by"] > 0 and not audit["gitlab_mirror_changed_files"]:
+        raise ValueError("GitLab mirror drift must include the observed changed-file list")
+    print(f"JSON Schema and edition validation passed: {len(repositories)} sources, {len(MANIFESTS)} editions; mirror audit consistent")
 
 
 if __name__ == "__main__":
