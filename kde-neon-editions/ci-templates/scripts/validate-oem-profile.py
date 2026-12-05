@@ -66,6 +66,10 @@ def validate(data):
         fail("installer.name must be calamares")
     if installer.get("version") is not None:
         fail("installer.version must remain null until pinned-version verification")
+    if installer.get("oem_mode") != "post-delivery-setup-only":
+        fail("Calamares may only be designated for post-delivery setup")
+    if installer.get("factory_imaging") != "external-image-build-not-calamares-phase-0":
+        fail("factory imaging must remain external to Calamares phase-0")
     if installer.get("module_configuration_status") != "not-qualified" or installer.get("module_configuration") != []:
         fail("unqualified Calamares module configuration must remain empty")
     lifecycle = data.get("lifecycle")
