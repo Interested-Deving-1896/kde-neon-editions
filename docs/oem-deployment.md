@@ -17,6 +17,19 @@ Calamares configuration belongs in a distribution-owned configuration package (n
 
 KDE neon's own 2024 development notes reported that OEM mode had stopped working during the Plasma 6 transition and required porting. This is a concrete reason not to infer current functionality from the older 2020 announcement that OEM mode had once been implemented.
 
+### Source-level evidence found (historical, not a current package pin)
+
+The KDE neon `calamares-settings` commit archive exposes a concrete implementation on the `slideshow-refactor` branch in April 2024:
+
+- Commit [7a7a2c643a1b0747764ead89afec51c051d9be60](https://invent.kde.org/neon/neon/calamares-settings/-/commit/7a7a2c643a1b0747764ead89afec51c051d9be60) ports the OEM preparation UI from Plasma 5 tooling to Plasma 6 tooling: `kwriteconfig6`, `kpackagetool6`, and the Qt 6 `qdbus` path.
+- Commit [b02286fd01a5fded1095c0ed1914a68b13af2dde](https://invent.kde.org/neon/neon/calamares-settings/-/commit/b02286fd01a5fded1095c0ed1914a68b13af2dde) shows separate `oem-prepare` and `oem-config` trees, shell-process modules, an OEM UID helper, SDDM autologin configuration for an `oem` account (UID 900 in the shown helper), and an undo path that removes OEM SDDM configuration, disables the OEM SDDM service, restores the normal SDDM service and graphical target, and writes a completion marker.
+- Commit [e20c59080054524cf3971014240a1943ef11abf8](https://invent.kde.org/neon/neon/calamares-settings/-/commit/e20c59080054524cf3971014240a1943ef11abf8) changes the OEM configuration target dependency from `basic.target` to `multi-user.target` after a blank-screen failure.
+- A later `Neon/release` commit [004495653a5dc165f03c86afda574abb3e9d1b27](https://invent.kde.org/neon/neon/calamares-settings/-/commit/004495653a5dc165f03c86afda574abb3e9d1b27) demonstrates that the Calamares settings repository continued to receive release-branch maintenance in 2025. It does not establish that the historical OEM flow remains enabled or unchanged.
+
+This is enough to identify the real integration surface, but **not** enough to copy the old module list or enable OEM mode. The commits are historical branch evidence, not a verified commit of the exact Calamares-settings package installed in a current KDE neon ISO.
+
+Before implementation, pin and inspect the actual ISO's package versions and source revision, then trace both OEM trees end-to-end: account creation/UID allocation, password and sudo policy, autologin scope, first-run launch, every cleanup/undo branch, service/target transitions, error handling, logs, and reboot behavior. In particular, prove cleanup is idempotent and fail-closed, removes factory-only identity and material, and cannot leave an autologin or privileged staging account behind. A successful cleanup marker alone is not proof that these conditions hold.
+
 ## Two-stage experience
 
 ### Factory stage
