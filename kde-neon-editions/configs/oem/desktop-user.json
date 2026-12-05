@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "profile_id": "kde-neon-oem-desktop-user",
+  "profile_type": "oem-deployment",
+  "enabled": false,
+  "status": "design-only",
+  "edition": "user",
+  "target": {
+    "product": "desktop",
+    "architectures": ["amd64"],
+    "hardware_profile": "generic-unqualified"
+  },
+  "installer": {
+    "name": "calamares",
+    "version": null,
+    "module_configuration_status": "not-qualified",
+    "module_configuration": []
+  },
+  "lifecycle": [
+    {"id": "factory-prepare", "stage": 1, "mode": "noninteractive", "creates_recipient_account": false},
+    {"id": "assemble-verify", "stage": 2, "mode": "isolated-build", "requires_artifact_verification": true},
+    {"id": "factory-qa", "stage": 3, "mode": "test-only", "requires_disposable_vm_when_available": true},
+    {"id": "recipient-first-boot", "stage": 4, "mode": "interactive", "recipient_controls_identity": true},
+    {"id": "factory-cleanup-handoff", "stage": 5, "mode": "verified", "requires_staging_identity_cleanup": true},
+    {"id": "recovery", "stage": 6, "mode": "explicit-only", "automatic_disk_wipe": false}
+  ],
+  "security": {
+    "shared_default_password": false,
+    "embedded_credentials": false,
+    "remote_account_enrollment": false,
+    "telemetry_opt_in": false,
+    "automatic_disk_wipe": false,
+    "firmware_or_bootloader_write": false,
+    "secure_boot_bypass": false,
+    "disk_encryption": "explicit-policy-required",
+    "artifact_signature_verification": "required-before-handoff",
+    "staging_identity_cleanup": "required-before-handoff"
+  },
+  "qualification": {
+    "image_build": "not-run",
+    "signature_verification": "not-run",
+    "vm_boot": "not-run",
+    "hardware_qa": "not-run",
+    "recipient_handoff": "not-run"
+  },
+  "provenance": {
+    "source_revisions_required": true,
+    "package_manifest_required": true,
+    "license_inventory_required": true,
+    "artifact_checksums_required": true
+  }
+}
