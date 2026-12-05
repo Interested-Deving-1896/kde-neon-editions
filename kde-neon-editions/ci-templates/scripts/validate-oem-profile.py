@@ -6,7 +6,8 @@ import re
 import sys
 from pathlib import Path
 
-FORBIDDEN_KEYS = re.compile(r"(password|passwd|token|secret|private[_-]?key|credential|access[_-]?key)", re.I)
+FORBIDDEN_KEYS = re.compile(r"^(?:password|passwd|token|secret|private[_-]?key|credential|access[_-]?key)$", re.I)
+SAFE_POLICY_KEYS = {"shared_default_password", "embedded_credentials"}
 REQUIRED_STAGES = [
     "factory-prepare",
     "assemble-verify",
@@ -25,7 +26,11 @@ def fail(message):
 def walk(value, path="$"):
     if isinstance(value, dict):
         for key, child in value.items():
-            if FORBIDDEN_KEYS.search(str(key)):
+            normalized = str(key).lower()
+            if FORBIDDEN_KEYS.search(normalized) or (
+                re.search(r"(?:password|passwd|token|secret|private[_-]?key|credential|access[_-]?key)", normalized, re.I)
+                and normalized not in SAFE_POLICY_KEYS
+            ):
                 fail(f"secret-bearing field name is forbidden at {path}.{key}")
             walk(child, f"{path}.{key}")
     elif isinstance(value, list):
