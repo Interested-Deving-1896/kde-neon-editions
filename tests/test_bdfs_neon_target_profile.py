@@ -8,6 +8,7 @@ BDFS=ROOT/"bdfs-contract"
 PROFILE=BDFS/"tests/fixtures/kde-neon-user-target-profile-v1.json"
 SCHEMA=BDFS/"schemas/userspace-target-profile-v1.schema.json"
 
+@unittest.skipUnless(BDFS.exists(), "BDFS contract checkout is supplied by the dedicated consumer workflow")
 class BDFSKDENeonProfileTests(unittest.TestCase):
     def test_user_edition_keeps_ubuntu_base_and_unqualified_status(self):
         schema=json.loads(SCHEMA.read_text())
