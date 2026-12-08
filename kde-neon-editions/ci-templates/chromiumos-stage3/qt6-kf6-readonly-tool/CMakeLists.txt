@@ -7,6 +7,7 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets)
 find_package(KF6CoreAddons REQUIRED)
+find_package(KF6I18n REQUIRED)
 
 qt_add_executable(stage3-kde-metadata-viewer
     main.cpp
@@ -16,4 +17,5 @@ target_link_libraries(stage3-kde-metadata-viewer
     PRIVATE
         Qt6::Widgets
         KF6::CoreAddons
+        KF6::I18n
 )
