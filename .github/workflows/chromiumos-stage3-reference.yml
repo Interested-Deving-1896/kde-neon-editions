@@ -8,7 +8,7 @@ on:
       - "scripts/validate-chromiumos-stage3-reference.py"
       - ".github/workflows/chromiumos-stage3-reference.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "integrations/chromiumos-stage3.json"
       - "docs/chromiumos-stage3-reference-target.md"
