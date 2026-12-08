@@ -1,7 +1,6 @@
 import json
 import unittest
 from pathlib import Path
-from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT=Path(__file__).resolve().parents[1]
 BDFS=ROOT/"bdfs-contract"
@@ -13,6 +12,7 @@ class BDFSKDENeonProfileTests(unittest.TestCase):
     def test_user_edition_keeps_ubuntu_base_and_unqualified_status(self):
         schema=json.loads(SCHEMA.read_text())
         profile=json.loads(PROFILE.read_text())
+        from jsonschema import Draft202012Validator, FormatChecker
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         self.assertEqual([],list(validator.iter_errors(profile)))
         self.assertEqual("kde-neon",profile["distribution"])
