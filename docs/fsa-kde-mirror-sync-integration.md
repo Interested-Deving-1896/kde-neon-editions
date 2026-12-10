@@ -11,6 +11,21 @@ Fork-Sync-All (FSA). It does not reimplement the mirror writer.
 | [Sync KDE Groups Mirrors](https://github.com/Interested-Deving-1896/fork-sync-all/actions/workflows/sync-kde-groups-mirrors.yml) | KDE Invent group projects to the configured `kde-groups` GitLab hierarchy | Consume KDE project metadata and provenance where an edition build actually depends on it; do not equate group membership with an edition package source |
 | [Update kde-builder vendor](https://github.com/Interested-Deving-1896/fork-sync-all/actions/workflows/update-kde-builder-vendor.yml) | FSA's own vendored kde-builder subtree | No direct vendor-tree ownership: kde-builder is a KPort build-tool dependency and remains independently pinned/reviewed there |
 
+## Read-only parity evidence proposal
+
+FSA PR [#1512](https://github.com/Interested-Deving-1896/fork-sync-all/pull/1512)
+proposes a scheduled, read-only audit of KDE Invent to GitLab branch/tag
+parity. It paginates the Neon and KDE Groups project listings, compares
+advertised refs and exact object IDs, and records missing refs, mismatches,
+and per-project errors in a versioned JSON report.
+
+This proposal is not yet merged and has not produced a parity report. KDE Neon
+Editions must not treat PR #1512 or a successful mirror workflow badge as
+current parity evidence. After the audit is merged and a report is generated,
+the edition catalog may consume the report's pinned project/ref/commit evidence
+as an input to review. The report does not decide which KDE projects belong in
+an edition, and it does not establish package or archive trust.
+
 ## Data and trust rules
 
 - KDE Invent is the canonical source. GitHub and GitLab copies are mirrors or
