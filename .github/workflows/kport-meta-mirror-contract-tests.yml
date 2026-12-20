@@ -7,7 +7,7 @@ on:
       - "tests/test_kport_bdfs_rust_git_source_contract.py"
       - ".github/workflows/kport-meta-mirror-contract-tests.yml"
   push:
-    branches: ["feat/kport-meta-mirror-integration-*"]
+    branches: ["feat/kport-*"]
     paths:
       - "kde-neon-editions/meta-mirror/**"
       - ".github/workflows/kport-meta-mirror-contract-tests.yml"
