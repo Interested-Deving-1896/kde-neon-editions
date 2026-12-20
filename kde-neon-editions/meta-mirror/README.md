@@ -29,3 +29,10 @@ This is a versioned contract and metadata adapter specification. It does not reg
 ## KDE-style metapackages
 
 KPort can present explicit BDFS metapackages as curated collections in KDE Discover, similar to KDE metapackages. Each collection references a deterministic set of immutable component package IDs. Every component must already be individually eligible and trusted; a collection cannot make a blocked repository installable. The catalog entry contract is in metapackage-entry.schema.json. Compatibility filters and visible provenance remain first-class, and package installation stays disabled until BDFS implements the transactional client/server lifecycle.
+
+
+## Shared FSA → BDFS source lineage
+
+KPort also defines a plan-only consumer contract for the shared source path: FSA verified Rust Git-Source evidence → BDFS `integrations/btr-fs-git` local-commit snapshot plan → independently qualified BDFS namespace object → KPort package qualification and read-only catalog projection. See [bdfs-rust-git-source-pipeline.md](bdfs-rust-git-source-pipeline.md) and [bdfs-rust-git-source-plan.schema.json](bdfs-rust-git-source-plan.schema.json).
+
+The current contract does not represent a completed BTRFS snapshot, namespace ingest, package build, Discover registration, repository activation, or publication. KPort independently checks package recipes, dependency locks, edition/base-release/architecture compatibility, reproducibility, SBOM/license data, artifact hashes, and provenance before catalog eligibility. It cannot promote a BDFS-ineligible package or treat a plan as an artifact.

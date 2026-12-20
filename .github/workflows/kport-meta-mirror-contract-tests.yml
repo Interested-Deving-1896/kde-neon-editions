@@ -4,9 +4,10 @@ on:
   pull_request:
     paths:
       - "kde-neon-editions/meta-mirror/**"
+      - "tests/test_kport_bdfs_rust_git_source_contract.py"
       - ".github/workflows/kport-meta-mirror-contract-tests.yml"
   push:
-    branches: ["feat/kport-meta-mirror-integration-*"]
+    branches: ["feat/kport-*"]
     paths:
       - "kde-neon-editions/meta-mirror/**"
       - ".github/workflows/kport-meta-mirror-contract-tests.yml"
@@ -33,3 +34,6 @@ jobs:
           python3 -m json.tool kde-neon-editions/meta-mirror/catalog-policy.json >/dev/null
           python3 -m json.tool kde-neon-editions/meta-mirror/catalog-entry.schema.json >/dev/null
           python3 -m json.tool kde-neon-editions/meta-mirror/metapackage-entry.schema.json >/dev/null
+          python3 -m json.tool kde-neon-editions/meta-mirror/bdfs-rust-git-source-plan.schema.json >/dev/null
+      - name: Run KPort BDFS source contract tests
+        run: python3 -m unittest discover -s tests -p "test_kport_bdfs_rust_git_source_contract.py" -v

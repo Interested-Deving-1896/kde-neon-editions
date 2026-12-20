@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kde-neon-editions.invalid/schemas/kport-bdfs-rust-git-source-plan.schema.json",
+  "title": "KPort BDFS Rust Git-Source Consumption Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "status", "source", "fsa_evidence", "bdfs_snapshot", "kport_consumer", "execution"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "plan_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "status": {"const": "plan_only"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "revision", "source_release_id", "rust_artifact_sha256"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "pattern": "^[0-9a-fA-F]{40}$"},
+        "source_release_id": {"type": "string", "minLength": 1},
+        "rust_artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "fsa_evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "full_chain_flush_run_id", "execution_mode", "all_required_phases_successful", "attestation_sha256"],
+      "properties": {
+        "format": {"const": "fsa-rust-git-source-v1"},
+        "full_chain_flush_run_id": {"type": "string", "minLength": 1},
+        "execution_mode": {"const": "live"},
+        "all_required_phases_successful": {"const": true},
+        "attestation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "bdfs_snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "backend", "operation", "snapshot_plan_id", "source_revision", "status"],
+      "properties": {
+        "format": {"const": "bdfs-btr-fs-git-source-plan-v1"},
+        "backend": {"const": "integrations/btr-fs-git"},
+        "operation": {"const": "local_commit"},
+        "snapshot_plan_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_revision": {"type": "string", "pattern": "^[0-9a-fA-F]{40}$"},
+        "status": {"const": "plan_only"}
+      }
+    },
+    "kport_consumer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["catalog_backend", "package_build_enabled", "discover_registration_enabled"],
+      "properties": {
+        "catalog_backend": {"const": "kport-meta-mirror"},
+        "package_build_enabled": {"const": false},
+        "discover_registration_enabled": {"const": false}
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["executed", "filesystem_write", "namespace_ingest", "package_publish", "repository_activation"],
+      "properties": {
+        "executed": {"const": false},
+        "filesystem_write": {"const": false},
+        "namespace_ingest": {"const": false},
+        "package_publish": {"const": false},
+        "repository_activation": {"const": false}
+      }
+    }
+  }
+}
