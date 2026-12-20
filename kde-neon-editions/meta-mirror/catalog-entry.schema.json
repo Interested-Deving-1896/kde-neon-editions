@@ -2,21 +2,21 @@
   "$schema":"https://json-schema.org/draft/2020-12/schema",
   "$id":"https://kde-neon-editions.invalid/schemas/kport-meta-mirror-entry.schema.json",
   "title":"KPort Meta Mirror Catalog Entry",
-  "type":"object",
-  "additionalProperties":false,
-  "required":["schema_version","package_id","name","status","source_revision","architecture","edition","provenance","trust"],
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","package_id","name","status","repository","source_revision","architecture","edition","provenance","trust"],
   "properties":{
     "schema_version":{"const":1},
     "package_id":{"type":"string","pattern":"^[0-9a-f]{64}$"},
     "name":{"type":"string","minLength":1},
     "summary":{"type":"string"},
     "status":{"const":"eligible"},
+    "repository":{"type":"object","additionalProperties":false,"required":["provider","owner","name","canonical_url"],"properties":{"provider":{"enum":["github","gitlab"]},"owner":{"type":"string","minLength":1},"name":{"type":"string","minLength":1},"canonical_url":{"type":"string","format":"uri"}}},
     "source_revision":{"type":"string","pattern":"^[0-9a-fA-F]{40}$"},
     "architecture":{"type":"array","items":{"type":"string","minLength":1}},
     "edition":{"type":"array","items":{"type":"string","enum":["neon-user","neon-testing","neon-developer-stable","neon-developer-unstable","any"]}},
     "runtime":{"type":"array","items":{"type":"string"}},
     "capabilities":{"type":"array","items":{"type":"string"}},
-    "provenance":{"type":"object","required":["assembly_sha256","mirror_run_id","rust_artifact_sha256"],"properties":{"assembly_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"mirror_run_id":{"type":"string","minLength":1},"rust_artifact_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
+    "provenance":{"type":"object","additionalProperties":false,"required":["assembly_sha256","full_pipeline_run_id","mirror_run_id","rust_artifact_sha256"],"properties":{"assembly_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"full_pipeline_run_id":{"type":"string","minLength":1},"mirror_run_id":{"type":"string","minLength":1},"rust_artifact_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
     "trust":{"type":"object","required":["status","verifier_id"],"properties":{"status":{"const":"verified"},"verifier_id":{"type":"string","minLength":1}}}
   }
 }
