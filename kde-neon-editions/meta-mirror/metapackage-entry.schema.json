@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://kde-neon-editions.invalid/schemas/kport-meta-mirror-metapackage.schema.json",
+  "title":"KPort Meta Mirror KDE Metapackage Catalog Entry",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","component_type","metapackage_id","collection_id","name","status","components","component_set_sha256","compatibility","provenance"],
+  "properties":{
+    "schema_version":{"const":1},
+    "component_type":{"const":"metapackage"},
+    "metapackage_id":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "collection_id":{"type":"string","pattern":"^[a-z0-9]+(?:[.-][a-z0-9]+)*$"},
+    "name":{"type":"string","minLength":1},
+    "summary":{"type":"string"},
+    "status":{"const":"eligible"},
+    "components":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","pattern":"^[0-9a-f]{64}$"}},
+    "component_set_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "compatibility":{"type":"object","required":["architectures","editions"],"properties":{"architectures":{"type":"array","items":{"type":"string"}},"editions":{"type":"array","items":{"type":"string"}},"runtimes":{"type":"array","items":{"type":"string"}}}},
+    "provenance":{"type":"object","required":["all_components_verified","namespace"],"properties":{"all_components_verified":{"const":true},"namespace":{"const":"Meta Mirror BDFS Blended Namespace"}}}
+  }
+}
