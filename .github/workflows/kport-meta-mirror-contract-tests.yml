@@ -32,3 +32,4 @@ jobs:
         run: |
           python3 -m json.tool kde-neon-editions/meta-mirror/catalog-policy.json >/dev/null
           python3 -m json.tool kde-neon-editions/meta-mirror/catalog-entry.schema.json >/dev/null
+          python3 -m json.tool kde-neon-editions/meta-mirror/metapackage-entry.schema.json >/dev/null
