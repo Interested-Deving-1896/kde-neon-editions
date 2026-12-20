@@ -24,3 +24,8 @@ KPort is the KDE-first discovery and delivery surface. It consumes package manif
 ## Scope
 
 This is a versioned contract and metadata adapter specification. It does not register a live Discover backend, publish an AppStream repository, change KDE Neon repositories, install software, or activate a package source.
+
+
+## KDE-style metapackages
+
+KPort can present explicit BDFS metapackages as curated collections in KDE Discover, similar to KDE metapackages. Each collection references a deterministic set of immutable component package IDs. Every component must already be individually eligible and trusted; a collection cannot make a blocked repository installable. The catalog entry contract is in metapackage-entry.schema.json. Compatibility filters and visible provenance remain first-class, and package installation stays disabled until BDFS implements the transactional client/server lifecycle.
