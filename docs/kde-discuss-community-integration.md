@@ -92,6 +92,17 @@ Only after the upstream interface, terms, and rate limits are verified:
 - Bug-report affordances point to KDE Bugzilla, not the forum.
 - Integration can be disabled by edition policy without affecting package management or system operation.
 
+## Implemented initial desktop integration
+
+A shared KDE Discuss desktop launcher is now included in the common image overlay:
+
+- The launcher opens the canonical `https://discuss.kde.org/` destination in the user's browser.
+- It is installed under `/usr/share/applications` by the shared overlay mechanism.
+- The user, testing, developer-stable, and developer-unstable ISO build scripts all include the common overlay when it is present.
+- No embedded web view, login flow, credentials, account provisioning, or forum write action is introduced.
+
+The new offline test checks the desktop entry and verifies shell syntax plus overlay wiring in all four edition build scripts. This is a build-time integration change; no ISO build or runtime desktop-session test has been run in this PR.
+
 ## Implementation boundary
 
-This document does not claim that a live API client, desktop UI, package-manager command, or KDE-side partnership has been implemented. Those require separate code changes, tests, upstream-interface verification, and review.
+The shared browser launcher and ISO build integration are implemented in this branch. This does not claim that a native Plasma settings module, embedded web UI, live API client, or KDE-side partnership has been implemented. Those require separate code changes, tests, upstream-interface verification, and review.
