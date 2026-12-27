@@ -1,6 +1,6 @@
 # KDE Discuss integration
 
-**Status:** design proposal; documentation-only until implementation gates pass.
+**Status:** initial browser-based desktop launcher and shared ISO overlay implemented; native Plasma integration remains future work.
 
 ## Upstream service
 
