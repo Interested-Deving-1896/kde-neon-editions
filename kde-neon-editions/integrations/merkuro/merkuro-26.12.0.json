@@ -1,0 +1,44 @@
+{
+  "schema_version": "kde-neon-merkuro-integration/v1",
+  "application": "merkuro",
+  "upstream": {
+    "project": "https://invent.kde.org/pim/merkuro",
+    "homepage": "https://apps.kde.org/merkuro/",
+    "announcement": "https://carlschwan.eu/2026/12/27/merkuro-testing-welcome/"
+  },
+  "release": {
+    "series": "KDE Gear",
+    "version": "26.12.0",
+    "source_url": "https://download.kde.org/stable/release-service/26.12.0/src/merkuro-26.12.0.tar.xz",
+    "signature_url": "https://download.kde.org/stable/release-service/26.12.0/src/merkuro-26.12.0.tar.xz.sig",
+    "sha256": null,
+    "signature_verified": false
+  },
+  "appstream_ids": [
+    "org.kde.merkuro.calendar",
+    "org.kde.merkuro.contact",
+    "org.kde.merkuro.mail"
+  ],
+  "desktop_ids": [
+    "org.kde.merkuro.calendar.desktop",
+    "org.kde.merkuro.contact.desktop",
+    "org.kde.merkuro.mail.desktop"
+  ],
+  "components": [
+    "mail",
+    "calendar",
+    "contacts"
+  ],
+  "edition_candidates": [
+    "developer-unstable",
+    "testing"
+  ],
+  "default_manifests_modified": false,
+  "package_available_in_neon_archive": "unknown",
+  "dependency_closure_verified": false,
+  "build_state": "not-built",
+  "runtime_qualification": "not-run",
+  "status": "candidate-not-enabled",
+  "architecture_qualification": [],
+  "activation_authorized": false
+}
