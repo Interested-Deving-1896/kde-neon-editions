@@ -119,3 +119,12 @@ for the underlying accessibility reference.
 <!-- AI:start:license -->
 <!-- License not detected — add a LICENSE file to this repo. -->
 <!-- AI:end:license -->
+
+
+## Optional MicroG Android companion target
+
+The repository now defines a disabled-by-default Android userspace companion
+profile in [integrations/microg](kde-neon-editions/integrations/microg/README.md).
+It consumes BDFS environment/userspace and blended-namespace contracts plus
+KPort's verified APK package-set contract. This is separate from KDE Neon
+desktop package manifests and does not add APKs to desktop editions.

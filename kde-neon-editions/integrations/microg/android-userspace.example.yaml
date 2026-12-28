@@ -1,0 +1,24 @@
+schema_version: "1.0"
+profile_id: neon-android-microg-companion
+profile_role: android-userspace-companion
+enabled: false
+target:
+  target_id: lineage-arm64-example
+  android_api_level: 35
+  rom_lineage: lineageos
+  abi: arm64-v8a
+bdfs:
+  namespace: var/lib/bdfs/namespaces/microg/lineage-arm64-example
+  environment_engine: bdfs-environment-engine
+  userspace_engine: bdfs-userspace-engine
+  artifact_qualification_required: verified
+kport:
+  package_set: integrations/microg/package-set.example.json
+  delivery_state: contract-only
+integration_gates:
+  - bdfs_environment_and_userspace_contract
+  - bdfs_blended_namespace_runtime_adapter
+  - verified_apk_artifacts_and_signatures
+  - kport_package_set_validation
+  - rom_partition_and_privileged_permission_mapping
+  - emulator_and_device_compatibility_evidence
