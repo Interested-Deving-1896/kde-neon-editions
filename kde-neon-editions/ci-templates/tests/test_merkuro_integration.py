@@ -25,11 +25,21 @@ class MerkuroIntegrationCandidateTests(unittest.TestCase):
         self.assertIsNone(release["sha256"])
         self.assertFalse(release["signature_verified"])
 
-    def test_package_and_runtime_gates_remain_closed(self):
-        self.assertEqual(self.record["status"], "candidate-not-enabled")
-        self.assertEqual(self.record["package_available_in_neon_archive"], "unknown")
+    def test_neon_release_package_is_confirmed_but_not_fully_qualified(self):
+        evidence = self.record["neon_package_evidence"]
+        self.assertEqual(evidence["channel"], "release")
+        self.assertEqual(evidence["ubuntu_base"], "noble")
+        self.assertEqual(evidence["binary_package"], "merkuro")
+        self.assertEqual(evidence["version"], "26.12.0-0zneon+24.04+noble+release+build65")
+        self.assertEqual(evidence["architecture"], "amd64")
+        self.assertEqual(evidence["availability"], "confirmed-by-neon-appstream")
+        self.assertTrue(self.record["package_available_in_neon_archive"])
+        self.assertEqual(self.record["architecture_qualification"], ["amd64"])
         self.assertFalse(self.record["dependency_closure_verified"])
-        self.assertEqual(self.record["build_state"], "not-built")
+
+    def test_edition_and_runtime_gates_remain_closed(self):
+        self.assertEqual(self.record["status"], "candidate-not-enabled")
+        self.assertEqual(self.record["build_state"], "neon-binary-present-bdfs-build-not-required-for-existing-package")
         self.assertEqual(self.record["runtime_qualification"], "not-run")
         self.assertFalse(self.record["activation_authorized"])
         self.assertFalse(self.record["default_manifests_modified"])
