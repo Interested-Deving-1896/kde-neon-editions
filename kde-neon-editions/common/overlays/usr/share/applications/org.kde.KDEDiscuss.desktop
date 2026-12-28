@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=KDE Discuss
+Comment=KDE community discussions, help, and announcements
+Exec=xdg-open https://discuss.kde.org/
+Icon=help-browser
+Terminal=false
+Categories=Network;
+Keywords=KDE;community;forum;support;

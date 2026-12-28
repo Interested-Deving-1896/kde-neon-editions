@@ -29,6 +29,11 @@ BUILD_DIR="${BUILD_DIR:-./build}"
 ISO_NAME="${ISO_NAME:-kde-neon-${EDITION}}"
 MANIFEST="manifests/${EDITION}.yaml"
 
+# Resolve the shared edition root independently of the caller working directory.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EDITION_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+PROJECT_DIR="$(cd "${EDITION_DIR}/.." && pwd)"
+
 # Internal GitLab group — read from manifest, with fallback
 INTERNAL_GROUP=$(python3 -c "
 import yaml, sys
@@ -191,6 +196,15 @@ if [[ -d "${SETTINGS_SRC}" ]]; then
     fi
   done
   echo "    Copied neon-settings overlays"
+fi
+
+# -- Shared KDE Neon community and desktop overlays ----------------------------
+
+COMMON_OVERLAY="${PROJECT_DIR}/common/overlays"
+if [[ -d "${COMMON_OVERLAY}" ]]; then
+  mkdir -p config/includes.chroot
+  cp -r "${COMMON_OVERLAY}/." config/includes.chroot/
+  echo "    Copied shared KDE Neon overlays"
 fi
 
 # ── Additional hooks ──────────────────────────────────────────────────────────

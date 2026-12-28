@@ -1,0 +1,23 @@
+name: KDE Discuss desktop integration
+on:
+  pull_request:
+    paths:
+      - "kde-neon-editions/common/overlays/**"
+      - "kde-neon-editions/*/scripts/build-iso.sh"
+      - "tests/test-kde-discuss-desktop-integration.sh"
+      - ".github/workflows/test-kde-discuss-integration.yml"
+  push:
+    branches: [main]
+    paths:
+      - "kde-neon-editions/common/overlays/**"
+      - "kde-neon-editions/*/scripts/build-iso.sh"
+      - "tests/test-kde-discuss-desktop-integration.sh"
+permissions:
+  contents: read
+jobs:
+  desktop-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate KDE Discuss launcher and edition build wiring
+        run: bash tests/test-kde-discuss-desktop-integration.sh
