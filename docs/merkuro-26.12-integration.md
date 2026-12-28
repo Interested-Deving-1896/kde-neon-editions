@@ -15,7 +15,7 @@ The blog post is a testing and prioritization signal, not a substitute for upstr
 
 ## 26.12 feature areas to validate
 
-- **Merkuro Mail:** reply, reply-all, forward, scheduled sending, queued/manual sending, conversation threading, signature verification/signing, account configuration, and calendar-invitation handling.
+- **Merkuro Mail:** reply, reply-all, forward, scheduled sending, queued/manual sending, conversation threading, signature verification/signing, message encryption/decryption, account configuration, and calendar-invitation handling.
 - **Merkuro Calendar:** attendee completion from contacts, invitation sending, organizer selection, location/map assistance, time-zone correctness, recurring events, and event editing.
 - **Merkuro Contact:** vCard import/export, moving contacts between address books, sharing integrations, accessibility/keyboard navigation, birthdays, and recent activity.
 - **Shared services:** Akonadi startup, resource synchronization, account setup, performance, and recovery after service restart.
@@ -40,7 +40,7 @@ Use disposable test accounts and synthetic calendars/address books. Do not impor
 
 1. Build/install qualification: verify the signed upstream source and exact target archive package; record the resolved package versions and dependency closure.
 2. First-run: start Akonadi and the Merkuro applications; exercise local-only accounts before any network-backed resource.
-3. Mail: use a controlled IMAP/SMTP test service; test reply/forward, threading, scheduled and queued sends, signatures, attachments, and invitations. Confirm no message is sent outside the controlled test accounts.
+3. Mail: use a controlled IMAP/SMTP test service; test reply/forward, threading, scheduled and queued sends, signatures, message encryption/decryption, attachments, and invitations. Confirm no message is sent outside the controlled test accounts.
 4. Calendar: test local and CalDAV calendars, invitation generation/acceptance, attendee completion, time zones, recurring-event edits, and location handling.
 5. Contacts: test vCard import/export round trips, address-book moves, and sharing only against disposable endpoints.
 6. Accessibility and reliability: test keyboard navigation, screen-reader labels, large datasets, service restart/recovery, and application shutdown.
