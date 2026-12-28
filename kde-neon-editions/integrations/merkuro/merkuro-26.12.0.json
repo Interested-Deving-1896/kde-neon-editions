@@ -34,11 +34,25 @@
     "testing"
   ],
   "default_manifests_modified": false,
-  "package_available_in_neon_archive": "unknown",
+  "neon_package_evidence": {
+    "distribution": "KDE neon",
+    "channel": "release",
+    "ubuntu_base": "noble",
+    "component": "main",
+    "binary_package": "merkuro",
+    "version": "26.12.0-0zneon+24.04+noble+release+build65",
+    "architecture": "amd64",
+    "appstream_report": "https://metadata.neon.kde.org/appstream/release_noble/html/noble/main/metainfo/merkuro.html",
+    "report_last_updated": "2026-12-27T04:19:00Z",
+    "availability": "confirmed-by-neon-appstream"
+  },
+  "package_available_in_neon_archive": true,
   "dependency_closure_verified": false,
-  "build_state": "not-built",
+  "build_state": "neon-binary-present-bdfs-build-not-required-for-existing-package",
   "runtime_qualification": "not-run",
   "status": "candidate-not-enabled",
-  "architecture_qualification": [],
+  "architecture_qualification": [
+    "amd64"
+  ],
   "activation_authorized": false
 }
