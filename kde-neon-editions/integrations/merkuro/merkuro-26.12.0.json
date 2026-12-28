@@ -1,0 +1,58 @@
+{
+  "schema_version": "kde-neon-merkuro-integration/v1",
+  "application": "merkuro",
+  "upstream": {
+    "project": "https://invent.kde.org/pim/merkuro",
+    "homepage": "https://apps.kde.org/merkuro/",
+    "announcement": "https://carlschwan.eu/2026/12/27/merkuro-testing-welcome/"
+  },
+  "release": {
+    "series": "KDE Gear",
+    "version": "26.12.0",
+    "source_url": "https://download.kde.org/stable/release-service/26.12.0/src/merkuro-26.12.0.tar.xz",
+    "signature_url": "https://download.kde.org/stable/release-service/26.12.0/src/merkuro-26.12.0.tar.xz.sig",
+    "sha256": null,
+    "signature_verified": false
+  },
+  "appstream_ids": [
+    "org.kde.merkuro.calendar",
+    "org.kde.merkuro.contact",
+    "org.kde.merkuro.mail"
+  ],
+  "desktop_ids": [
+    "org.kde.merkuro.calendar.desktop",
+    "org.kde.merkuro.contact.desktop",
+    "org.kde.merkuro.mail.desktop"
+  ],
+  "components": [
+    "mail",
+    "calendar",
+    "contacts"
+  ],
+  "edition_candidates": [
+    "developer-unstable",
+    "testing"
+  ],
+  "default_manifests_modified": false,
+  "neon_package_evidence": {
+    "distribution": "KDE neon",
+    "channel": "release",
+    "ubuntu_base": "noble",
+    "component": "main",
+    "binary_package": "merkuro",
+    "version": "26.12.0-0zneon+24.04+noble+release+build65",
+    "architecture": "amd64",
+    "appstream_report": "https://metadata.neon.kde.org/appstream/release_noble/html/noble/main/metainfo/merkuro.html",
+    "report_last_updated": "2026-12-27T04:19:00Z",
+    "availability": "confirmed-by-neon-appstream"
+  },
+  "package_available_in_neon_archive": true,
+  "dependency_closure_verified": false,
+  "build_state": "neon-binary-present-bdfs-build-not-required-for-existing-package",
+  "runtime_qualification": "not-run",
+  "status": "candidate-not-enabled",
+  "architecture_qualification": [
+    "amd64"
+  ],
+  "activation_authorized": false
+}
