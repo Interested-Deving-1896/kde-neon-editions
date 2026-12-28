@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "backend_id": "kport-meta-mirror",
+  "display_name": "Meta Mirror BDFS Blended Namespace",
+  "priority": "kde-first",
+  "catalog": {
+    "format": "bdfs-meta-mirror-package-v1",
+    "require_status": "eligible",
+    "require_trusted_evidence": true,
+    "require_all_mirrors_verified": true,
+    "require_rust_build_verified": true,
+    "require_content_digest_match": true
+  },
+  "kde": {
+    "primary_frontend": "KDE Discover",
+    "metadata_compatibility": "AppStream",
+    "filters": ["edition", "architecture", "runtime", "capabilities"],
+    "provenance_visible": true,
+    "trust_state_visible": true
+  },
+  "safety": {
+    "catalog_read_only": true,
+    "install_adapter_enabled": false,
+    "repository_publication_enabled": false,
+    "automatic_source_activation": false
+  }
+}

@@ -119,3 +119,7 @@ for the underlying accessibility reference.
 <!-- AI:start:license -->
 <!-- License not detected — add a LICENSE file to this repo. -->
 <!-- AI:end:license -->
+
+## KPort Meta Mirror Backend
+
+The [KPort Meta Mirror backend](kde-neon-editions/meta-mirror/README.md) defines the KDE-first catalog contract for eligible packages from the Meta Mirror BDFS Blended Namespace. It is designed for KDE Discover and AppStream-compatible metadata; this contract does not activate a package source.
