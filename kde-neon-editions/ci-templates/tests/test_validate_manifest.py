@@ -48,6 +48,16 @@ class ManifestValidationTests(unittest.TestCase):
             validator.validate_manifest(manifest, offline=True),
         )
 
+    def test_missing_ubuntu_series_does_not_trigger_archive_probe(self):
+        manifest = valid_manifest()
+        del manifest["ubuntu_series"]
+        with patch.object(
+            validator.urllib.request, "urlopen",
+            side_effect=AssertionError("archive probe should not run without a series"),
+        ):
+            errors = validator.validate_manifest(manifest, offline=False)
+        self.assertIn("Missing required key: 'ubuntu_series'", errors)
+
     def test_non_string_package_is_rejected(self):
         manifest = valid_manifest()
         manifest["plasma_packages"] = ["plasma-desktop", 42]
