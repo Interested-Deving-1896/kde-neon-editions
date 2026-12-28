@@ -1,0 +1,50 @@
+name: Crypto research curation documentation
+
+on:
+  pull_request:
+    paths:
+      - "docs/crypto-notes-kport-curation.md"
+      - ".github/workflows/crypto-notes-curation-docs.yml"
+  push:
+    branches:
+      - main
+      - docs/crypto-notes-kport-curation
+    paths:
+      - "docs/crypto-notes-kport-curation.md"
+      - ".github/workflows/crypto-notes-curation-docs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-curation-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate required curation disclosures
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("docs/crypto-notes-kport-curation.md")
+          text = path.read_text(encoding="utf-8")
+          required = [
+              "# KPort crypto research curation boundary",
+              "## Pinned source",
+              "## Presentation policy",
+              "## Assurance labels shown to users",
+              "## Provenance display contract",
+              "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+              "Agnostic-Unified-AI-Agent-Framework/blob/main/schemas/crypto-research-artifact.schema.json",
+              "File-level rights review is required",
+              "independent review status",
+              "Structural schema validity must never be rendered",
+              "Do not promote executable code or imply production suitability",
+          ]
+          missing = [item for item in required if item not in text]
+          if missing:
+              raise SystemExit("Missing required curation disclosures:\n- " + "\n- ".join(missing))
+          print(f"Validated {len(required)} required curation disclosures in {path}.")
+          PY
