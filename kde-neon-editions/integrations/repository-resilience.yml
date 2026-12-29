@@ -1,0 +1,63 @@
+schema_version: kde-neon-editions-repository-resilience/v1
+status: contract_only_not_enforced
+owner: kde-neon-editions
+upstream_authority: kde-neon
+consumers:
+  - bdfs
+  - kport
+  - fsa_evidence_only
+health_dimensions:
+  - archive_reachability
+  - metadata_integrity
+  - snapshot_consistency
+  - channel_identity
+  - architecture_completeness
+  - build_capacity
+  - recovery_evidence
+health_states:
+  - healthy
+  - degraded
+  - unavailable
+  - stale
+  - inconsistent
+  - untrusted
+required_observation_binding:
+  - endpoint_identity
+  - repository_origin
+  - neon_channel
+  - ubuntu_base
+  - suite
+  - component
+  - architecture
+  - metadata_digest
+  - snapshot_identity
+  - observed_at
+qualification:
+  require_fresh_metadata: true
+  require_valid_release_signature: true
+  require_hash_and_size_consistency: true
+  require_single_coherent_snapshot: true
+  qualify_each_architecture_independently: true
+  http_success_alone_is_sufficient: false
+  stale_cache_satisfies_readiness: false
+  partial_snapshot_satisfies_readiness: false
+recovery:
+  bounded_read_only_probes: true
+  bounded_exponential_backoff: true
+  jitter: true
+  honor_retry_after: true
+  arbitrary_mirror_failover: false
+  require_explicit_trust_equivalent_fallback: true
+  require_full_revalidation_after_recovery: true
+safety:
+  apt_source_mutation: false
+  signing_key_install_or_rotation: false
+  apt_refresh_or_package_transaction: false
+  upstream_infrastructure_mutation: false
+  mirror_promotion: false
+  release_publication_from_degraded_state: false
+references:
+  - https://discuss.kde.org/t/kde-neon-repos-down-again/52908
+  - https://discuss.kde.org/t/kde-neon-repos-down-again/52908/10
+  - https://www.reddit.com/r/kdeneon/s/P3qrfwdDp3j
+  - https://www.reddit.com/r/kde/s/RLBabtDp3j
