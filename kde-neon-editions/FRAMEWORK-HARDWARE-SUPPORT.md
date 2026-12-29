@@ -25,7 +25,11 @@ Framework's GitHub repositories are upstream source references. Preserve their i
 
 ## Project responsibility
 
-PROJECT_ROLE
+- **KDE Neon Editions** owns edition manifests, package composition, ISO integration, signing and publication. Hardware-specific packages remain opt-in and must be qualified for the exact Neon/Ubuntu base, architecture and kernel ABI.
+- **KPort** owns target identity, package/build orchestration and reproducible artifact metadata; it does not authorize host firmware or kernel changes.
+- **BDFS** supplies reusable Linux environments, userspace and build/runtime integration layers. It does not replace the edition's package policy or claim physical-device qualification.
+- **LKFM and the kernel patch-stack projects** remain separate kernel-source/configuration consumers. Vendor kernel trees and external modules are not folded into unrelated patch stacks.
+- Vendor projects remain authoritative for their source, licenses and contribution destinations; this repository records integration requirements rather than forking or claiming ownership of vendor work.
 
 ## Safety and compatibility
 
