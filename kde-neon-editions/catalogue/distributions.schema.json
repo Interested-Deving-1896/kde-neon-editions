@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/kde-neon-editions/blob/main/kde-neon-editions/catalogue/distributions.schema.json",
+  "title": "KDE edition distribution catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalogue_version",
+    "canonical_catalogue",
+    "targets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "catalogue_version": {
+      "type": "string"
+    },
+    "canonical_catalogue": {
+      "const": "https://github.com/Interested-Deving-1896/KPort/blob/main/config/kde-distro-targets.json"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "edition_state",
+          "kde_stack_policy",
+          "image_build_enabled"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "edition_state": {
+            "enum": [
+              "reference",
+              "candidate",
+              "experimental",
+              "supported",
+              "deprecated",
+              "unsupported"
+            ]
+          },
+          "kde_stack_policy": {
+            "type": "string"
+          },
+          "image_build_enabled": {
+            "const": false
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
