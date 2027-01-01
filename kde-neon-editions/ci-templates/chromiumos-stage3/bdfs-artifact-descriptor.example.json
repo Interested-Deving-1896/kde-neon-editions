@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_type": "bdfs-artifact-descriptor",
+  "artifact_id": "example-artifact",
+  "format": "tar.zst",
+  "architecture": "amd64",
+  "board": "REPLACE_WITH_BOARD",
+  "release": "REPLACE_WITH_RELEASE",
+  "source_revision": "REPLACE_WITH_IMMUTABLE_SOURCE_SHA",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "size_bytes": 0,
+  "license_status": "pending-review",
+  "provenance_status": "quarantined",
+  "trust_state": "quarantined",
+  "installable": false
+}

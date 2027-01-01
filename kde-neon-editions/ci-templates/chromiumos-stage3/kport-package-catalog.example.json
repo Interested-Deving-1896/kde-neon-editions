@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "record_type": "kport-package-catalog",
+  "publisher": "kport",
+  "catalog_revision": "REPLACE_WITH_IMMUTABLE_KPORT_COMMIT_SHA",
+  "trust_state": "quarantined",
+  "packages": [],
+  "consumer_policy": "metadata-only-until-bdfs-qualification",
+  "portage_replacement": false
+}

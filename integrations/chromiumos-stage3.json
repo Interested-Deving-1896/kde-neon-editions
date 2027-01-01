@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "kde-neon-editions",
+  "integration_id": "chromiumos-stage3-reference-target",
+  "purpose": "Use KDE Neon editions as the default host-side reference, test matrix, desktop integration template and planning environment for ChromiumOS-stage3 KDE/Qt work; do not replace ChromiumOS platform authority.",
+  "source_authority": {
+    "neon_project": "https://github.com/Interested-Deving-1896/kde-neon-editions",
+    "upstream": "https://invent.kde.org/neon",
+    "edition_definitions": "kde-neon-editions/README.md",
+    "pinned_neon_project_revision": "a53ad785b8195c3960af354bdd28ff08534ba847",
+    "source_policy": "resolve-each-upstream-project-to-immutable-commit-before-build"
+  },
+  "defaults": {
+    "reference_edition": "neon-developer-stable",
+    "baseline_host": "KDE Neon Developer Edition Stable",
+    "desktop_stack": "KDE-Plasma-6-and-KF6",
+    "toolkit": "Qt-6",
+    "browser_embedding": "Qt-WebEngine-release-matched-Chromium",
+    "package_target": "native-Neon-APT-packages-for-host-side-tools",
+    "chromiumos_target_role": "cross-build-and-test-target-not-Neon-rootfs"
+  },
+  "edition_matrix": [
+    {
+      "id": "neon-user",
+      "upstream_track": "Neon/release",
+      "role": "end-user-desktop-compatibility-smoke-tests",
+      "default_for": "none"
+    },
+    {
+      "id": "neon-testing",
+      "upstream_track": "Neon/release-staging",
+      "role": "pre-release-regression-and-upgrade-tests",
+      "default_for": "none"
+    },
+    {
+      "id": "neon-developer-stable",
+      "upstream_track": "Neon/stable",
+      "role": "default-development-planning-template-and-primary-CI-host",
+      "default_for": "reference"
+    },
+    {
+      "id": "neon-developer-unstable",
+      "upstream_track": "Neon/unstable",
+      "role": "forward-compatibility-and-next-KDE-Qt-integration-tests",
+      "default_for": "none"
+    }
+  ],
+  "workflows": {
+    "planning": "Use Developer Stable to define interfaces, dependency baselines, package templates, host tools and build/test orchestration.",
+    "templating": "Keep reusable KDE/Qt application, service, packaging and CI templates in KDE Neon; ChromiumOS-specific board/image templates remain in chromiumos-stage3.",
+    "testing": "Run static validation and unprivileged host-side tests on Neon; cross-target ChromiumOS tests require pinned board/toolchain inputs and isolated runners.",
+    "wiring": "Expose versioned JSON APIs/contracts between Neon host tools, Stage3, BDFS and KPort; no implicit shell sourcing or privileged command dispatch.",
+    "browser": "Qt WebEngine must be paired with the Chromium revision and patchset shipped by that exact Qt WebEngine release.",
+    "artifacts": "Use immutable source locks, SBOM, license/provenance, SHA-256 and reproducibility evidence; unqualified artifacts remain quarantined."
+  },
+  "integrations": {
+    "chromiumos_stage3": "https://github.com/Interested-Deving-1896/chromiumos-stage3",
+    "bdfs": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+    "kport": "https://github.com/Interested-Deving-1896/KPort",
+    "qtwebengine": "https://github.com/Interested-Deving-1896/qtwebengine",
+    "qtcef": "https://github.com/Interested-Deving-1896/QtCef",
+    "qmlweb": "https://github.com/Interested-Deving-1896/qmlweb"
+  },
+  "boundaries": {
+    "neon_is_host_reference_not_chromiumos_base_image": true,
+    "chromiumos_repo_gn_ninja_portage_board_and_release_authority_preserved": true,
+    "ash_chrome_verified_boot_firmware_recovery_and_ab_update_authority_preserved": true,
+    "bdfs_blended_unified_namespace_remains_authoritative_for_bdfs_objects": true,
+    "kport_is_metadata_and_package_candidate_adapter_not_portage_replacement": true,
+    "no_automatic_install_to_host_or_chromiumos": true,
+    "no_device_mutation_firmware_flash_enrollment_or_vboot_signing": true,
+    "no_production_secrets_or_signing_keys_in_neon_ci": true,
+    "no_live_iso_builds_or_privileged_runner_activation_by_this_contract": true
+  },
+  "acceptance_gates": [
+    "validate-json-schema-and-edition-matrix",
+    "pin-neon-upstream-project-revisions-and-package-sources",
+    "build-host-tools-in-unprivileged-isolated-runner",
+    "verify-qt-webengine-chromium-pairing",
+    "run-license-sbom-and-provenance-checks",
+    "run-stage3-contract-and-bdfs-kport-fixture-tests",
+    "qualify-chromiumos-board-cross-build-separately"
+  ],
+  "status": "draft-reference-contract-no-build-or-deployment-enabled"
+}

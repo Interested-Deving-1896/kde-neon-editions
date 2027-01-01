@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_id": "example-source",
+  "canonical_origin": "https://chromium.googlesource.com/chromiumos/manifest",
+  "revision": "REPLACE_WITH_FULL_IMMUTABLE_COMMIT_SHA",
+  "tree_sha256": "REPLACE_WITH_64_HEX_SHA256",
+  "dependency_lock": "REPLACE_WITH_PINNED_DEPENDENCY_LOCK_REFERENCE",
+  "acquired_at": "REPLACE_WITH_UTC_TIMESTAMP",
+  "license_review": "pending",
+  "provenance_status": "quarantined",
+  "trust_state": "quarantined"
+}

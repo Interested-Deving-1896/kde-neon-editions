@@ -1,0 +1,31 @@
+name: ChromiumOS-stage3 KDE Neon reference contract
+
+on:
+  pull_request:
+    paths:
+      - "integrations/chromiumos-stage3.json"
+      - "docs/chromiumos-stage3-reference-target.md"
+      - "scripts/validate-chromiumos-stage3-reference.py"
+      - ".github/workflows/chromiumos-stage3-reference.yml"
+  push:
+    branches: ['**']
+    paths:
+      - "integrations/chromiumos-stage3.json"
+      - "docs/chromiumos-stage3-reference-target.md"
+      - "scripts/validate-chromiumos-stage3-reference.py"
+      - ".github/workflows/chromiumos-stage3-reference.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-reference-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Neon reference contract
+        run: python3 scripts/validate-chromiumos-stage3-reference.py
