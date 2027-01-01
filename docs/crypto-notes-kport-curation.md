@@ -4,9 +4,15 @@ KPort may expose curated educational/reference material from crypto-notes after 
 
 ## Pinned source
 - Commit/tree: a9d52cd52f439085d5bcb306a8c318cd258878e9
-- 54,740 entries, including 50,550 blobs and 4,190 trees.
-- Sole substantive note: threshold ML-DSA.
+- The earlier recursive inventory recorded 54,740 entries (50,550 blobs; 4,190 trees; 535,256,474 aggregate blob bytes).
+- The pinned `notes/` tree SHA `4ecb18cf25e7c2165de5a44781afb575aa3b4a35` contains 223 numbered topic directories. The former “sole substantive note” characterization is withdrawn. Detailed static soundness/generated-vector review so far focuses on `000001-threshold-ml-dsa`; the other topics have not received equivalent review depth.
 - No source code or scripts were executed.
+
+
+
+## Generated-vector provenance update
+
+The canonical Framework audit independently verifies all 19 SHA-256 input digests recorded in the pinned threshold ML-DSA `cases.txt` header against upstream bytes at pinned NIST ACVP-Server, Wycheproof crate-source and RustCrypto `sha3` refs. This is static provenance correlation for the current small input set only; the generator was not run, and full-mode inputs, output semantics, legal rights and cryptographic security are not established. See [the canonical generated-vector provenance audit](https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/blob/main/docs/crypto-notes/generated-vector-provenance-audit.md).
 
 ## Presentation policy
 - Prefer source-linked research summaries with immutable commit/path references.
