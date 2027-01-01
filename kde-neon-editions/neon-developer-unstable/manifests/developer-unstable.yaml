@@ -118,3 +118,14 @@ installer_packages:
   - calamares-settings-neon
 
 exclude: []
+
+plasma_addons:
+  - id: com.github.flesheatingbug.elevenquick
+    name: Eleven Quick Settings
+    source_repository: https://github.com/Interested-Deving-1896/elevenquick
+    source_revision: 22152151ebec4164774ff8ec6603d67f52b4c9ff
+    version: "1.5.0"
+    license: GPL-2.0-or-later
+    minimum_plasma_api: "6.0"
+    default_enabled: false
+    delivery_status: awaiting-verified-package-artifact
